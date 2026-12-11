@@ -52,6 +52,10 @@ For the form to send email, deploy the project to Netlify and configure:
 
 The public GitHub Pages preview is static and **cannot execute the Netlify Function**. Therefore, the contact form does not deliver messages from the GitHub Pages preview. Do not describe the form as live until the Netlify deployment and an end-to-end delivery test have both been completed.
 
+## Pre-launch checklist
+
+Use the [deployment and privacy checklist](DEPLOYMENT-CHECKLIST.md) before presenting this prototype as a live business website. The privacy and terms pages intentionally remain templates: do not replace their placeholders with invented company details or generic legal claims. Complete them only after the real operator, data flows, retention periods, service providers, and applicable legal requirements have been confirmed.
+
 ## Verification status and limitations
 
 - The HTML, CSS, and JavaScript source are present in the repository.
