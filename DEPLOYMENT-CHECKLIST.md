@@ -10,6 +10,7 @@ This checklist is for the Northstar IT demonstration website. It does not claim 
 - [ ] Review all French, English, and Arabic content, including right-to-left layout.
 - [ ] Test navigation and forms at mobile, tablet, and desktop widths.
 - [ ] Verify keyboard navigation, visible focus, labels, contrast, and meaningful alternative text.
+- [ ] Verify response headers include X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, and Strict-Transport-Security.
 - [ ] Confirm external assets and fonts are permitted and loaded reliably.
 
 ## Contact form and email delivery
@@ -20,7 +21,8 @@ This checklist is for the Northstar IT demonstration website. It does not claim 
 - [ ] Set `ALLOWED_ORIGINS` to exact production origins; do not use a wildcard.
 - [ ] Test a valid submission and verify delivery at the destination inbox.
 - [ ] Test malformed input, missing fields, overlong fields, honeypot submissions, and disallowed origins.
-- [ ] Add platform-level rate limiting or bot protection before accepting public traffic.
+- [ ] Confirm the code-based Netlify rate-limit rule is recognized in the deploy's post-processing log (5 requests per 60 seconds per client IP and domain). The rule is configured on the function export, not in netlify.toml.
+- [ ] Review Netlify function logs for rejected requests and monitor legitimate submission failures after release.
 - [ ] Define how enquiries are accessed, retained, exported, and deleted.
 
 Do not change the existing Netlify Function or its environment-variable contract as part of visual or documentation work without a separate review and regression test.

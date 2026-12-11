@@ -42,6 +42,7 @@ Do not change the Netlify Function or its environment-variable contract during v
 - [ ] Disallowed origins are rejected.
 - [ ] Delivery is verified in the configured destination inbox.
 - [ ] Failure states do not expose API keys or internal stack traces.
+- [ ] Confirm Netlify enforces the configured 5 requests per 60 seconds per client IP and domain rule; test an over-limit sequence in a preview environment and verify the expected 429 response.
 
 ## Release record
 
