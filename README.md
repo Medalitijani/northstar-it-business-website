@@ -41,7 +41,7 @@ Then visit `http://localhost:8000`.
 
 ## Contact form: deployment requirements
 
-The browser submits the form to `/.netlify/functions/contact`. The Netlify Function validates input, checks the request origin, uses a honeypot field, and sends the enquiry through Resend. The Resend API key is read server-side and is not exposed to browser JavaScript.
+The browser submits the form to `/.netlify/functions/contact`. The Netlify Function validates input, checks the request origin, uses a honeypot field, applies a Netlify code-based rate limit of 5 requests per 60 seconds per client IP and domain, and sends the enquiry through Resend. The Resend API key is read server-side and is not exposed to browser JavaScript.
 
 For the form to send email, deploy the project to Netlify and configure:
 
@@ -59,10 +59,10 @@ Use the [deployment and privacy checklist](DEPLOYMENT-CHECKLIST.md) before prese
 ## Verification status and limitations
 
 - The HTML, CSS, and JavaScript source are present in the repository.
-- The contact form has been tested end to end on the Netlify deployment, with email delivery through Resend confirmed.
+- The repository contains a rate-limit rule and security response headers; the current branch still requires a production deploy and review of Netlify post-processing logs before claiming that edge enforcement is active.
 - The contact recipient, verified sender domain, real business identity, and domain are not configured as public business details.
 - Privacy and terms pages are templates and require completion and appropriate local legal review before any real-business use.
-- Add platform-level rate limiting or bot protection before public production use.
+- The function has a code-based Netlify rate limit. Confirm the deployed function's rate-limit rule appears in the Netlify deploy log; rate limiting is enforced at the edge and may take several seconds to begin blocking an over-limit client.
 - Keyboard navigation, screen-reader behavior, and cross-device testing should be recorded with evidence before claiming accessibility, compliance.
 
 ## Design and content maintenance
