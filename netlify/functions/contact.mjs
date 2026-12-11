@@ -15,4 +15,7 @@ export default async (request)=>{
   const content={from,to:[to],reply_to:email,subject:"Website enquiry — "+name,text:"Name: "+name+"\nCompany: "+company+"\nEmail: "+email+"\n\nMessage:\n"+message,html:"<h2>Website enquiry</h2><p><b>Name:</b> "+escapeHtml(name)+"</p><p><b>Company:</b> "+escapeHtml(company||"—")+"</p><p><b>Email:</b> "+escapeHtml(email)+"</p><p><b>Message:</b></p><p>"+escapeHtml(message).replace(/\n/g,"<br>")+"</p>"};
   try{const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},body:JSON.stringify(content)});if(!response.ok)return reply(502,{error:"The message could not be delivered. Please try again later."});return reply(200,{ok:true})}catch{return reply(502,{error:"The message could not be delivered. Please try again later."})}
 };
-export const config={path:"/.netlify/functions/contact"};
+export const config={
+  path:"/.netlify/functions/contact",
+  rateLimit:{windowLimit:5,windowSize:60,aggregateBy:["ip","domain"]}
+};
